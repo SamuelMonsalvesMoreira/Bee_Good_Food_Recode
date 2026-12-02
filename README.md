@@ -18,14 +18,17 @@ Projeto final do **Programa Transforma Futuros** (Recode Fullstack), evoluído a
 ![Acessibilidade](https://img.shields.io/badge/WCAG_2.1_AA-0_viola%C3%A7%C3%B5es-2f6b3a)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-f2b705)
 
-### [▶ Abrir a demonstração online](https://bee-good-food-recode.vercel.app)
+### [▶ Abrir o sistema completo (React + API Java + MySQL)](https://bee-good-food-app.vercel.app)
 
-Entre como **cliente**, **dona de loja** ou **moderação** com um clique, sem cadastro.
+[Roteiro de avaliação da Sprint 2: front-end e integração](docs/planejamento/sprint-2-front-end-integracao.md) · [Demonstração simulada, sem servidor](https://bee-good-food-recode.vercel.app)
 
 </div>
 
+> [!IMPORTANT]
+> **Para avaliar a integração, use o [sistema completo](https://bee-good-food-app.vercel.app).** Nele, tudo o que aparece na tela vem da API Java e do MySQL. A API está no plano gratuito do Render, que desliga o servidor quando fica sem uso: **o primeiro acesso pode levar cerca de 1 minuto**. Se aparecer "API indisponível", aguarde e recarregue a página.
+
 > [!NOTE]
-> **Projeto acadêmico, sem fins lucrativos.** O site publicado na Vercel existe apenas para avaliação do TCC e para portfólio. Lojas, ofertas e pedidos são fictícios e ficam só no navegador de quem acessa: nada é vendido, cobrado ou entregue, e nenhum dado pessoal é coletado. A demonstração roda a interface real com uma API simulada no navegador ([DEC-037](docs/planejamento/decisoes-do-mvp.md)); o sistema completo, com a API Java e o MySQL, roda localmente pelos passos de [Como executar](#como-executar-localmente).
+> **Projeto acadêmico, sem fins lucrativos.** A [demonstração simulada](https://bee-good-food-recode.vercel.app) abre na hora e permite entrar como **cliente**, **dona de loja** ou **moderação** com um clique. Ela usa a mesma interface, mas com uma API **simulada no navegador** e dados fictícios ([DEC-037](docs/planejamento/decisoes-do-mvp.md)): serve para conhecer as telas, **não é a integração**. Nada é vendido, cobrado ou entregue. O sistema completo também roda localmente pelos passos de [Como executar](#como-executar-localmente).
 
 ![Página inicial do Bee Good Food com uma oferta em destaque, busca e filtros por categoria](docs/imagens/inicio.png)
 
@@ -182,6 +185,7 @@ Bee_Good_Food_Recode/
 
 - [Escopo](docs/planejamento/escopo.md) e [requisitos](docs/planejamento/requisitos-iniciais.md)
 - [Atendimento ao desafio](docs/planejamento/atendimento-ao-desafio.md)
+- [Sprint 2: front-end e integração com o back-end](docs/planejamento/sprint-2-front-end-integracao.md)
 - [Decisões do MVP e arquitetura](docs/planejamento/decisoes-do-mvp.md)
 - [Análise de mercado e melhorias](docs/planejamento/analise-de-mercado.md) e [contexto de mercado com números](docs/planejamento/contexto-de-mercado.md)
 - [Critérios de aceitação](docs/planejamento/criterios-de-aceitacao.md)
@@ -204,11 +208,13 @@ Bee_Good_Food_Recode/
 - [x] Etapa 6: interface React integrada
 - [x] Etapa 7: testes no navegador, acessibilidade, CRUDs completos, revisão de segurança e demonstração publicada
 
+- [x] Sistema completo publicado: interface na Vercel, API no Render e MySQL na Aiven ([guia](docs/deploy.md))
+- [x] Sprint 2: front-end integrado à API da Sprint 1, com [roteiro de avaliação](docs/planejamento/sprint-2-front-end-integracao.md)
+
 **Projeto concluído para entrega em 09/11/2026.** O roteiro e os slides da apresentação estão prontos.
 
 **Próximos passos**
 - Testar com pelo menos 5 consumidores e 3 responsáveis por lojas. O [kit](docs/validacao/README.md) está pronto; a rodada ficou para depois da entrega ([DEC-039](docs/planejamento/decisoes-do-mvp.md)).
-- Publicar o sistema completo, com a API e o MySQL ([guia](docs/deploy.md)).
 - Fotos dos produtos e ajustes a partir dos testes com pessoas.
 
 Fora do escopo do MVP: entrega, pagamento online, geolocalização e refresh token. Todos os motivos estão nas [decisões](docs/planejamento/decisoes-do-mvp.md).
