@@ -6,6 +6,15 @@ export function dinheiro(valor: number): string {
   return moeda.format(valor);
 }
 
+/**
+ * Converte um valor digitado (ex.: "12,50", "1.234,50" ou "12.50") em numero.
+ * Com virgula, o ponto e separador de milhar; sem virgula, o ponto e a casa decimal.
+ */
+export function numeroDigitado(texto: string): number {
+  const limpo = texto.trim();
+  return Number(limpo.includes(',') ? limpo.replace(/\./g, '').replace(',', '.') : limpo);
+}
+
 /** Desconto inteiro em %, arredondado para baixo para nunca prometer mais do que o real. */
 export function desconto(original: number, oferta: number): number {
   if (original <= 0 || oferta >= original) return 0;

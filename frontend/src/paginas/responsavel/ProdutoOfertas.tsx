@@ -7,7 +7,7 @@ import { Campo, CampoSelecao, erroDoCampo } from '../../componentes/Campo';
 import { Carregando, ErroCarga, ErroEnvio, Sucesso, Vazio } from '../../componentes/Estados';
 import { FaixaPrazo } from '../../componentes/FaixaPrazo';
 import { StatusOfertaEtiqueta } from '../../componentes/StatusLoja';
-import { dinheiro, isoParaLocal, localParaIso, nomeFuso } from '../../lib/formato';
+import { dinheiro, isoParaLocal, localParaIso, nomeFuso, numeroDigitado } from '../../lib/formato';
 import { useAcao, useCarregar } from '../../lib/useCarregar';
 
 export function ProdutoOfertas() {
@@ -19,7 +19,7 @@ export function ProdutoOfertas() {
 
   if ((loja.carregando && !loja.dados) || (produto.carregando && !produto.dados)) return <Carregando />;
   const erro = loja.erro ?? produto.erro;
-  if (erro) return <ErroCarga erro={erro} />;
+  if (erro) return <ErroCarga erro={erro} tentarDeNovo={() => { loja.recarregar(); produto.recarregar(); }} />;
   if (!loja.dados || !produto.dados) return null;
   const fuso = loja.dados.endereco.fusoIana;
   const ativa = loja.dados.status === 'ATIVO';
@@ -104,8 +104,8 @@ function NovaOferta({ produtoId, fuso, aoCriar }: { produtoId: number; fuso: str
   async function enviar(evento: FormEvent) {
     evento.preventDefault();
     const corpo: OfertaForm = {
-      precoOriginal: Number(dados.precoOriginal.replace(',', '.')),
-      precoOferta: Number(dados.precoOferta.replace(',', '.')),
+      precoOriginal: numeroDigitado(dados.precoOriginal),
+      precoOferta: numeroDigitado(dados.precoOferta),
       estoque: Number(dados.estoque),
       // Horarios digitados no fuso da loja, enviados com deslocamento explicito.
       inicioVenda: localParaIso(dados.inicioVenda, fuso),
