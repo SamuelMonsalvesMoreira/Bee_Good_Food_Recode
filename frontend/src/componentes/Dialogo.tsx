@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 interface Props {
   aberto: boolean;
@@ -11,6 +11,7 @@ interface Props {
 /** Dialogo modal nativo: foco preso, Esc fecha e o foco volta para quem abriu. */
 export function Dialogo({ aberto, titulo, children, aoFechar, acoes }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const idTitulo = useId();
 
   useEffect(() => {
     const dialogo = ref.current;
@@ -19,9 +20,10 @@ export function Dialogo({ aberto, titulo, children, aoFechar, acoes }: Props) {
     if (!aberto && dialogo.open) dialogo.close?.();
   }, [aberto]);
 
+  // Esc dispara "cancel" e o navegador fecha o dialogo, gerando "close": basta ouvir o close.
   return (
-    <dialog ref={ref} className="dialogo" aria-labelledby="dialogo-titulo" onClose={aoFechar} onCancel={aoFechar}>
-      <h2 id="dialogo-titulo">{titulo}</h2>
+    <dialog ref={ref} className="dialogo" aria-labelledby={idTitulo} onClose={aoFechar}>
+      <h2 id={idTitulo}>{titulo}</h2>
       <div className="dialogo-corpo">{children}</div>
       <div className="linha-acoes dialogo-acoes">{acoes}</div>
     </dialog>

@@ -1,6 +1,6 @@
 import { BarChart3, Clock, Percent, Search, Store, Timer } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigationType, useSearchParams } from 'react-router-dom';
 import { catalogo, type OrdemCatalogo } from '../api/endpoints';
 import type { OfertaPublica } from '../api/types';
 import { Bee } from '../componentes/Bee';
@@ -30,6 +30,14 @@ export function Inicio() {
     pagina: Number(params.get('pagina') ?? 0) || 0,
   };
   const [rascunho, setRascunho] = useState(filtros);
+  // Voltar/Avancar do navegador muda a busca: os campos passam a mostrar os filtros da URL.
+  const tipoNavegacao = useNavigationType();
+  const chaveBusca = params.toString();
+  const [chaveAnterior, setChaveAnterior] = useState(chaveBusca);
+  if (chaveBusca !== chaveAnterior) {
+    setChaveAnterior(chaveBusca);
+    if (tipoNavegacao === 'POP') setRascunho(filtros);
+  }
   const filtrando = Boolean(filtros.texto || filtros.cidade || filtros.bairro || filtros.categoriaId);
   const vitrine = !filtrando && filtros.pagina === 0;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { desconto, isoParaLocal, localParaIso, prazo } from './formato';
+import { desconto, isoParaLocal, localParaIso, numeroDigitado, prazo } from './formato';
 
 describe('horarios no fuso da loja', () => {
   it('converte horario digitado em Sao Paulo para o instante UTC correto', () => {
@@ -29,5 +29,18 @@ describe('desconto', () => {
   it('arredonda para baixo e nunca promete desconto inexistente', () => {
     expect(desconto(10, 4.1)).toBe(59);
     expect(desconto(10, 10)).toBe(0);
+  });
+});
+
+describe('numero digitado', () => {
+  it('aceita virgula decimal, ponto de milhar e ponto decimal', () => {
+    expect(numeroDigitado('12,50')).toBe(12.5);
+    expect(numeroDigitado('1.234,50')).toBe(1234.5);
+    expect(numeroDigitado(' 12.50 ')).toBe(12.5);
+    expect(numeroDigitado('8')).toBe(8);
+  });
+
+  it('valor invalido continua invalido para a API apontar o campo', () => {
+    expect(numeroDigitado('abc')).toBeNaN();
   });
 });

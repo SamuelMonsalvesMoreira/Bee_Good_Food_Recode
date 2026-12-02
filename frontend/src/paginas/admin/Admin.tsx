@@ -147,16 +147,19 @@ export function AdminCategorias() {
 function LinhaCategoria({ categoria, aoSalvar }: { categoria: CategoriaAdmin; aoSalvar: () => void }) {
   const [nome, setNome] = useState(categoria.nome);
   const acao = useAcao();
-  const salvar = async (ativo: boolean) => { if (await acao.executar(() => admin.atualizarCategoria(categoria.id, nome, ativo))) aoSalvar(); };
+  // Renomear envia o nome digitado; desativar/reativar mantem o nome salvo, mesmo com o campo editado.
+  const salvar = async (novoNome: string, ativo: boolean) => {
+    if (await acao.executar(() => admin.atualizarCategoria(categoria.id, novoNome, ativo))) aoSalvar();
+  };
 
   return (
     <li className="linha-categoria">
-      <form className="linha-acoes" onSubmit={(e) => { e.preventDefault(); void salvar(categoria.ativo); }}>
+      <form className="linha-acoes" onSubmit={(e) => { e.preventDefault(); void salvar(nome, categoria.ativo); }}>
         <Campo rotulo="Nome" value={nome} maxLength={100} onChange={(e) => setNome(e.target.value)}
           erro={acao.erro ? (Object.values(acao.erro.campos)[0] ?? acao.erro.detalhe) : undefined} />
         <button className="botao botao-secundario botao-pequeno" disabled={acao.enviando || nome === categoria.nome}>Renomear</button>
         <button type="button" className={`botao botao-pequeno ${categoria.ativo ? 'botao-perigo' : 'botao-principal'}`}
-          disabled={acao.enviando} onClick={() => salvar(!categoria.ativo)}>
+          disabled={acao.enviando} onClick={() => salvar(categoria.nome, !categoria.ativo)}>
           {categoria.ativo ? 'Desativar' : 'Reativar'}
         </button>
         <BotaoRemover nome={categoria.nome} explicacao="A categoria sai da plataforma. Só é possível remover quando nenhum produto usa."
