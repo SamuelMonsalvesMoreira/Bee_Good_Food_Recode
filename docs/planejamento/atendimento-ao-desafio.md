@@ -56,7 +56,7 @@ A interface fica em [`frontend/src/componentes`](../../frontend/src/componentes)
 | Critério | Onde ver |
 |---|---|
 | Organização do projeto | Monólito em módulos, [estrutura no README](../../README.md#estrutura-do-repositório) e [decisões registradas](decisoes-do-mvp.md). |
-| Funcionamento da aplicação | [Demonstração online](https://bee-good-food-recode.vercel.app) e testes no navegador em [`frontend/e2e`](../../frontend/e2e). |
+| Funcionamento da aplicação | [Sistema completo online](https://bee-good-food-app.vercel.app), [demonstração simulada](https://bee-good-food-recode.vercel.app) e testes no navegador em [`frontend/e2e`](../../frontend/e2e). |
 | Qualidade técnica | Testes automatizados, concorrência testada na venda da última unidade e auditoria de acessibilidade. Resultados em [`backend/evidencias`](../../backend/evidencias). |
 | Clareza da proposta | Página inicial, README e a tabela acima. |
 | Criatividade | Faixa de prazo com "Compre até" e "Retire até", código de retirada e economia acumulada, a partir da [análise de mercado](analise-de-mercado.md). |
@@ -65,4 +65,9 @@ A interface fica em [`frontend/src/componentes`](../../frontend/src/componentes)
 
 ## Atenção para a apresentação
 
-A demonstração na Vercel usa uma API simulada no navegador, para abrir na hora e sem custo ([DEC-037](decisoes-do-mvp.md)). **Para mostrar a integração real com Java e MySQL, rode o sistema completo** pelos passos do [README](../../README.md#como-executar-localmente).
+Há duas versões publicadas:
+
+- **[Sistema completo](https://bee-good-food-app.vercel.app):** interface ligada à API Java e ao MySQL. **É a versão que mostra a integração.** O primeiro acesso pode levar cerca de 1 minuto, porque a API gratuita do Render desliga quando fica sem uso.
+- **[Demonstração simulada](https://bee-good-food-recode.vercel.app):** usa uma API simulada no navegador, para abrir na hora e sem custo ([DEC-037](decisoes-do-mvp.md)). Serve para conhecer as telas, não para avaliar a integração.
+
+Se o sistema publicado estiver fora do ar no dia, rode o sistema completo localmente pelos passos do [README](../../README.md#como-executar-localmente). O roteiro da Sprint 2 está em [Sprint 2: front-end e integração](sprint-2-front-end-integracao.md).
